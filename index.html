@@ -1,58 +1,163 @@
-<!DOCTYPE html>
+
+<!doctype html>
 
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>React Learning</title>
-    </head>
-        <body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <title>React</title>
+    <style>
 
-            <div id="root">
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+        color: #EDE6E6;
+      }
 
-            </div>
-            
-            <script 
-                crossorigin 
-                src="https://unpkg.com/react@18/umd/react.development.js">
-            </script>
+      html, body {
+        height: 100%;
+      }
 
-            <script 
-                crossorigin 
-                src="https://unpkg.com/react-dom@18/umd/react-dom.development.js">
-            </script>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #B5C289;
+      }
 
-            <script
-                crossorigin="" 
-                src="https://unpkg.com/@babel/standalone/babel.min.js">
-            </script>
+    </style>
+  </head>
+  <body>
 
-            <script type="text/babel">
-                const root = document.querySelector('#root');
-                
-                const Input = (props) => {
-                    return <input type={props.type} />;
+    <div id="container"></div>
 
-                }
-                const App = () => {
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js">
+    </script>
 
-                    const Button = () => {
-                        return <button>Enter</button>;
-                    }
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js">
+    </script>
 
-                    return (
-                        <>
-                            <Input type = 'text'/>
-                            <Input type = 'password'/>
-                            <Input name = 'checkbox'/>
-                        </>
-                    );
+    <script
+      crossorigin
+      src="https://unpkg.com/@babel/standalone/babel.min.js">
+    </script>
 
-                }
+    <script type="text/babel">
 
-                ReactDOM.createRoot(root).render(<App/>);
-                
-            </script>
+      const root = document.querySelector('#container');
 
-        </body>
+      const Box = (props) => {
+
+        const style = {
+          display: props.flex,
+          gap: props.gap,
+          flexDirection: props.flexDirection,
+          alignItems: props.alignItems
+        }
+
+        return <div style={style}>{props.children}</div>;
+      }
+
+      const Counter = (props) => {
+
+        const style = {
+          fontSize: '7rem'
+        }
+
+        return <span style={style} >{props.counter}</span>;
+      }
+
+      const Button = (props) => {
+
+        let counter = props.counter;
+        const setCounter = props.setCounter;
+        
+        function count() {
+          switch (props.text) {
+            case 'decrement':
+              setCounter(counter - 1);
+              return;
+            case 'reset':
+              setCounter(0);
+              return;
+            case 'increase':
+              setCounter(counter + 1);
+              return;
+          }
+        }
+        
+        const style = {
+          width: '12.5rem',
+          padding: '1rem',
+          backgroundColor: '#81819C',
+          border: 'none',
+          borderRadius: '.5rem',
+          fontSize: '1.5rem',
+          textTransform: 'uppercase'
+        }
+
+        return <button style={style} onClick={count}>{props.text}</button>;
+      }
+
+      function App() {
+
+        // let counter = 0;
+
+        const state = React.useState(0);
+
+        const counter = state[0];
+        const setCounter = state[1];
+
+        return (
+          <>
+            <Box
+              flex='flex'
+              gap='2rem'
+              flexDirection='column'
+              alignItems='center'
+            >
+              <Counter counter={counter} />
+              <Box
+                flex='flex'
+                gap='1rem'
+              >
+                <Button
+                  text='decrement'
+                  counter={counter}
+                  setCounter={setCounter}
+                />
+                <Button
+                  text='reset'
+                  counter={counter}
+                  setCounter={setCounter}
+                />
+                <Button
+                  text='increase'
+                  counter={counter}
+                  setCounter={setCounter}
+                />
+              </Box>  
+            </Box>
+          </>
+        );
+      }
+    
+      const application = ReactDOM.createRoot(root);
+      application.render(<App />);
+
+    </script>
+
+  </body>
 </html>
